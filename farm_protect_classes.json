@@ -1,0 +1,16 @@
+{
+  "class_names": [
+    "Corn - Common Rust",
+    "Corn - Healthy",
+    "Corn - Northern Leaf Blight",
+    "Potato - Early Blight",
+    "Potato - Healthy",
+    "Potato - Late Blight",
+    "Tomato - Early Blight",
+    "Tomato - Healthy",
+    "Tomato - Late Blight"
+  ],
+  "image_size": 160,
+  "input_range": "RGB 0-255; normalization included in model",
+  "architecture": "MobileNetV2 CNN + transformer-style attention on CNN tokens"
+}
