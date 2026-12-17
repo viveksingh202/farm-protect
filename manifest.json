@@ -1,0 +1,23 @@
+[
+  {
+    "filename": "corn_common_rust.jpg",
+    "reference_label": "Corn - Common Rust",
+    "source": "https://huggingface.co/datasets/geraldmc/plantvillage-tiny",
+    "dataset_split": "test",
+    "leaf_id": "Corn_(maize)___Common_rust_::RS_Rust 1812.JPG"
+  },
+  {
+    "filename": "potato_late_blight.jpg",
+    "reference_label": "Potato - Late Blight",
+    "source": "https://huggingface.co/datasets/geraldmc/plantvillage-tiny",
+    "dataset_split": "test",
+    "leaf_id": "Potato___Late_blight::leaf_4"
+  },
+  {
+    "filename": "tomato_healthy.jpg",
+    "reference_label": "Tomato - Healthy",
+    "source": "https://huggingface.co/datasets/geraldmc/plantvillage-tiny",
+    "dataset_split": "test",
+    "leaf_id": "Tomato___healthy::10716d69-324b-4423-9e1e-b09559babb89___GH_HL Leaf 267.1.JPG"
+  }
+]
