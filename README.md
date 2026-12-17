@@ -177,3 +177,23 @@ This project is developed for academic and educational purposes. Predictions are
 Developed as an academic Artificial Intelligence and Machine Learning project.
 
 🌿 Empowering smarter agriculture through Artificial Intelligence.
+
+---
+
+## 📸 Application Screenshots
+
+### 1. Plant Disease Prediction
+
+![Disease Prediction](Screenshot%202026-12-17%20100305.png)
+
+### 2. Explainable AI — Grad-CAM Visualization
+
+![Grad-CAM Visualization](Screenshot%202026-12-17%20100701.png)
+
+---
+
+## 🚀 Experience Farm-Protect
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://farm-protect.streamlit.app/)
+
+🌿 Smart Agriculture Powered by Artificial Intelligence.
