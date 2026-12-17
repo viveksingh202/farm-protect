@@ -2,8 +2,12 @@
 import hashlib
 import logging
 import json
+import base64
+import html
+from io import BytesIO
 from pathlib import Path
 
+import numpy as np
 import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
@@ -18,39 +22,105 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+
+def show_image(container, img, caption):
+
+    if not isinstance(img, Image.Image):
+
+        img = np.asarray(img)
+
+        if np.issubdtype(img.dtype, np.floating):
+            img = np.nan_to_num(img)
+
+            if img.min() >= 0 and img.max() <= 1:
+                img = img * 255
+
+        img = np.clip(img, 0, 255).astype(np.uint8)
+
+        if img.ndim == 3 and img.shape[-1] == 1:
+            img = img.squeeze(-1)
+
+        img = Image.fromarray(img)
+
+    buffer = BytesIO()
+
+    img.convert("RGB").save(buffer, format="PNG")
+
+    encoded = base64.b64encode(
+        buffer.getvalue()
+    ).decode("utf-8")
+
+    safe_caption = html.escape(caption)
+
+    container.markdown(
+        f"""
+        <div style="text-align:center; margin:12px 0;">
+            <img
+                src="data:image/png;base64,{encoded}"
+                alt="{safe_caption}"
+                style="
+                    width:100%;
+                    max-height:600px;
+                    object-fit:contain;
+                    border-radius:12px;
+                    display:block;
+                "
+            >
+            <p style="
+                color:#637568;
+                font-size:14px;
+                margin-top:10px;
+            ">
+                {safe_caption}
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
 st.markdown("""
 <style>
+
 [data-testid="stAppViewContainer"] {
     background:#f4f7f1;
 }
+
 [data-testid="stHeader"] {
     background:rgba(244,247,241,.90);
 }
+
 [data-testid="stSidebar"] {
     background:#e8efe5;
 }
+
 .block-container {
-    padding-top:2.1rem;
+    padding-top:4.5rem;
     padding-bottom:3rem;
     max-width:1120px;
 }
+
 h1,h2,h3 {
     letter-spacing:-.025em;
 }
+
 div[data-testid="stMetric"] {
     background:#fff;
     padding:1rem;
     border:1px solid #d9e4d9;
     border-radius:12px;
 }
+
 div[data-testid="stFileUploader"] {
     border-radius:12px;
 }
+
 .farm-intro {
     margin-bottom:1.3rem;
     color:#4b6554;
     font-size:1.03rem;
 }
+
 .farm-banner {
     color:#205d3b;
     text-transform:uppercase;
@@ -59,6 +129,7 @@ div[data-testid="stFileUploader"] {
     font-weight:700;
     margin-bottom:.4rem;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -74,10 +145,12 @@ metadata = json.loads(
     )
 )
 
+
 SAMPLE_DIR = ROOT
 
 if not (ROOT / "manifest.json").exists():
     SAMPLE_DIR = ROOT / "samples"
+
 
 samples = json.loads(
     (SAMPLE_DIR / "manifest.json").read_text(
@@ -87,8 +160,11 @@ samples = json.loads(
 
 
 with st.sidebar:
-    st.header("Farm-Protect")
+
+    st.header("🌿 Farm-Protect")
+
     st.caption("Smart Farmer Guidance System")
+
     st.divider()
 
     st.subheader("Supported crops")
@@ -96,12 +172,17 @@ with st.sidebar:
     supported = {}
 
     for label in metadata["class_names"]:
+
         crop, disease = label.split(" - ", 1)
+
         supported.setdefault(crop, []).append(disease)
 
     for crop, diseases in supported.items():
+
         with st.expander(crop, expanded=True):
+
             for disease in diseases:
+
                 st.write(f"• {disease}")
 
     st.divider()
@@ -122,7 +203,9 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+
 st.title("Identify plant leaf diseases")
+
 
 st.markdown(
     '<div class="farm-intro">'
@@ -161,6 +244,7 @@ with left:
         )
 
         if upload is not None:
+
             data = upload.getvalue()
 
     else:
@@ -196,12 +280,13 @@ with left:
             photo_key = hashlib.sha256(data).hexdigest()
 
             preview = photo.copy()
+
             preview.thumbnail((750, 750))
 
-            st.image(
+            show_image(
+                st,
                 preview,
-                caption="Selected leaf image",
-                width="stretch"
+                "Selected leaf image"
             )
 
         except (
@@ -212,7 +297,10 @@ with left:
         ) as error:
 
             st.error(f"Could not open image: {error}")
+
             photo = None
+
+            photo_key = None
 
     analyze = st.button(
         "Analyze leaf",
@@ -229,7 +317,9 @@ with left:
                 "Analyzing leaf and generating Grad-CAM..."
             ):
 
-                result = get_model().predict_with_gradcam(photo)
+                result = get_model().predict_with_gradcam(
+                    photo
+                )
 
                 st.session_state["farm_result"] = (
                     photo_key,
@@ -237,6 +327,8 @@ with left:
                 )
 
         except Exception:
+
+            st.session_state.pop("farm_result", None)
 
             st.error(
                 "Prediction could not complete. "
@@ -265,6 +357,7 @@ with right:
         crop, disease = result["label"].split(" - ", 1)
 
         st.caption(crop)
+
         st.markdown(f"## {disease}")
 
         st.metric(
@@ -272,7 +365,9 @@ with right:
             f'{result["confidence"] * 100:.2f}%'
         )
 
-        st.progress(float(result["confidence"]))
+        st.progress(
+            float(result["confidence"])
+        )
 
         if reference_label is not None:
 
@@ -298,8 +393,13 @@ with right:
 
         for name, value in result["top3"]:
 
-            st.write(f"{name} — {value * 100:.1f}%")
-            st.progress(float(value))
+            st.write(
+                f"{name} — {value * 100:.1f}%"
+            )
+
+            st.progress(
+                float(value)
+            )
 
     else:
 
@@ -324,22 +424,22 @@ if (
 
     a, b, c = st.columns(3, gap="medium")
 
-    a.image(
+    show_image(
+        a,
         result["rgb"],
-        caption="Model input",
-        width="stretch"
+        "Model input"
     )
 
-    b.image(
+    show_image(
+        b,
         result["heatmap"],
-        caption="Grad-CAM heatmap",
-        width="stretch"
+        "Grad-CAM heatmap"
     )
 
-    c.image(
+    show_image(
+        c,
         result["overlay"],
-        caption="Heatmap overlaid on the leaf",
-        width="stretch"
+        "Heatmap overlaid on the leaf"
     )
 
     if not result["heat_has_positive_activation"]:
@@ -360,8 +460,13 @@ if (
         data=json.dumps(
             {
                 "prediction": result["label"],
-                "model_confidence": result["confidence"],
-                "top_predictions": result["top3"],
+                "model_confidence": float(
+                    result["confidence"]
+                ),
+                "top_predictions": [
+                    [name, float(value)]
+                    for name, value in result["top3"]
+                ],
                 "reference_label": reference_label
             },
             indent=2
