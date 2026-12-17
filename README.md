@@ -1,48 +1,179 @@
-# Farm-Protect — Streamlit deployment
 
-A CPU-only plant disease classifier with image upload, the original trained Keras model, class confidence, top-three predictions and genuine Grad-CAM visualization. The model is loaded from the repository; no dataset download, retraining, Google API or API key is required. It recognizes nine corn, potato and tomato conditions.
+# 🌿 Farm-Protect — Smart Farmer Guidance System
 
-## Deploy for free
+An AI-powered plant disease detection and classification system using Deep Learning, Transfer Learning, Transformer Attention and Explainable AI.
 
-1. Extract the ZIP and open the **Farm_Protect_Streamlit** folder.
-2. Go to https://github.com/new and create a repository named `farm-protect`. Use a public repository if you want anyone to view the code and model. If you prefer private, choose private and grant Streamlit access; configure the app's visibility separately. Do not upload personal photos or secrets.
-3. Click **Add file → Upload files** (or drag the actual project files into the upload page). Upload `app.py`, `inference.py`, `requirements.txt`, `farm_protect_model.keras`, `farm_protect_classes.json`, `README.md`, and the entire **samples** folder. Also upload `.streamlit/config.toml` if possible; it sets the color theme and upload size. Keep the folder paths as shown, and do not upload the outer ZIP itself.
-4. Commit the files to the `main` branch.
-5. Open https://share.streamlit.io and sign in with GitHub. Choose **Create app → Yup, I have an app**.
-6. Select your repository, branch `main` and main file path `app.py`. Under Advanced settings select **Python 3.12**. Click **Deploy**.
-7. Wait for the first dependency installation to finish. Use the provided `.streamlit.app` URL. Navigate to **Try a sample**, select a sample, and click **Analyze leaf** to check the predicted label and Grad-CAM (select Upload image to test your own photo).
+## 🚀 Live Demo
 
-The free service is subject to usage and resource limits and may hibernate after 12 hours without visits; anyone authorized to see the app can wake it. This project avoids requiring a GPU and caches the loaded model once. Do not select paid hosting or paid resources if you want to keep the cost at zero.
+https://farm-protect.streamlit.app/
 
-## Repository layout
+The application is deployed on Streamlit Community Cloud and can be accessed directly through a web browser.
 
+## 📖 Project Overview
+
+Farm-Protect helps users identify plant leaf diseases by analyzing images of crop leaves. The system uses a trained deep learning model to predict disease categories, display confidence scores and generate Grad-CAM visualizations.
+
+## ✨ Key Features
+
+- AI-based plant disease detection
+- Real-time image classification
+- Image upload and preview
+- Nine plant health classification categories
+- Top three disease predictions
+- Model confidence scores
+- Grad-CAM heatmap visualization
+- Heatmap overlay on the original leaf image
+- Built-in sample images
+- Downloadable prediction summary
+- Cloud-based web application
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| TensorFlow | Deep learning framework |
+| Keras | Model development |
+| MobileNetV2 | CNN-based feature extraction |
+| Transfer Learning | Pretrained feature extraction |
+| Transformer Attention | Feature relationship analysis |
+| Grad-CAM | Explainable AI |
+| NumPy | Numerical operations |
+| Pillow | Image processing |
+| Streamlit | Web application |
+| GitHub | Source code management |
+| Streamlit Community Cloud | Cloud deployment |
+
+## 🌱 Supported Crops and Diseases
+
+| Crop | Supported Classes |
+|---|---|
+| Corn | Common Rust, Northern Leaf Blight, Healthy |
+| Potato | Early Blight, Late Blight, Healthy |
+| Tomato | Early Blight, Late Blight, Healthy |
+
+## 🧠 Model Architecture
+
+The model combines a pretrained MobileNetV2 convolutional neural network with transformer attention for plant leaf classification.
+
+```mermaid
+flowchart TD
+    A[Plant Leaf Image] --> B[Image Preprocessing]
+    B --> C[MobileNetV2 CNN]
+    C --> D[Transformer Attention]
+    D --> E[Classification Head]
+    E --> F[Disease Prediction]
+    E --> G[Grad-CAM Analysis]
+    C --> G
+    G --> H[Heatmap Visualization]
+    F --> I[Streamlit Dashboard]
+    H --> I
 ```
+
+## 📊 Explainable AI — Grad-CAM
+
+Gradient-weighted Class Activation Mapping helps visualize which image regions positively influence the model's prediction.
+
+- Red: Stronger positive influence
+- Yellow: Moderate positive influence
+- Blue: Lower positive influence
+
+The heatmap improves model interpretability but does not establish verified disease boundaries.
+
+## 📁 Project Structure
+
+```text
 farm-protect/
 ├── app.py
 ├── inference.py
-├── requirements.txt
 ├── farm_protect_model.keras
 ├── farm_protect_classes.json
-├── README.md
-├── .streamlit/config.toml
-└── samples/
-    ├── corn_common_rust.jpg
-    ├── potato_late_blight.jpg
-    ├── tomato_healthy.jpg
-    └── manifest.json
+├── requirements.txt
+├── manifest.json
+├── corn_common_rust.jpg
+├── potato_late_blight.jpg
+├── tomato_healthy.jpg
+├── config.toml
+├── .gitignore
+└── README.md
 ```
 
-## Local testing (optional)
+## ⚙️ Local Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/viveksingh202/farm-protect.git
+cd farm-protect
+```
+
+### 2. Install dependencies
 
 Python 3.12 is recommended.
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
+```
+
+### 3. Run the application
+
+```bash
 streamlit run app.py
 ```
 
-## Model and limitations
+### 4. Open in your browser
 
-The supplied model is a frozen MobileNetV2 CNN and lightweight transformer-attention classifier (nine classes). The preprocessing accepts RGB pixels in the range 0–255 and applies the normalization inside the trained model. Grad-CAM uses the gradient of the selected logit with respect to the CNN feature map. The model was trained on a small curated subset of PlantVillage and is an educational demonstration, not a validated field diagnostic. The predicted confidence is not calibrated. The sample reference labels come from the dataset and are not generated by the model.
+```text
+http://localhost:8501
+```
 
-Dataset attribution: [PlantVillage tiny](https://huggingface.co/datasets/geraldmc/plantvillage-tiny); derived from the PlantVillage dataset, Mohanty, Hughes and Salathé (2016), “Using Deep Learning for Image-Based Plant Disease Detection.” The sample manifest preserves the source labels and leaf IDs. The project is independent of any particular Colab session.
+## ☁️ Cloud Deployment
+
+- Platform: Streamlit Community Cloud
+- Source control: GitHub
+- Python version: 3.12
+- Hosting plan: Free
+- Entry point: app.py
+- Deployment mode: Model inference
+
+The trained model is included in the repository. Retraining is not required to run the application.
+
+## 📸 How to Use
+
+1. Open the live application.
+2. Upload a plant leaf image or choose a sample.
+3. Click the Analyze Leaf button.
+4. View the predicted plant disease.
+5. Check the confidence score.
+6. View the Grad-CAM heatmap and overlay.
+7. Download the prediction summary if required.
+
+## 📚 Dataset
+
+The model was developed using a small collection derived from the PlantVillage dataset, containing selected corn, potato and tomato leaf disease categories.
+
+Reference: Mohanty, Hughes and Salathé (2016), Using Deep Learning for Image-Based Plant Disease Detection.
+
+## 🔮 Future Scope
+
+- Support additional agricultural crops
+- Expand the plant disease dataset
+- Improve field-image classification
+- Add multilingual farmer guidance
+- Develop a mobile application
+- Integrate agricultural expert recommendations
+
+## ⚠️ Disclaimer
+
+This project is developed for academic and educational purposes. Predictions are limited to the trained categories. Model confidence is not equivalent to overall model accuracy or a confirmed agricultural diagnosis.
+
+## 🔗 Project Links
+
+- Live Application: https://farm-protect.streamlit.app/
+- GitHub Repository: https://github.com/viveksingh202/farm-protect
+
+---
+
+Developed as an academic Artificial Intelligence and Machine Learning project.
+
+🌿 Empowering smarter agriculture through Artificial Intelligence.
